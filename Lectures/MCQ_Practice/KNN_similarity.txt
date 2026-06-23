@@ -1,0 +1,135 @@
+==================================================
+k-NEAREST NEIGHBOURS (kNN) & SIMILARITY METHODS
+==================================================
+
+KEY IDEA
+Classify a point based on the labels of nearby points in feature space.
+
+No model is learned.
+All training data is stored.
+
+This is called:
+Instance-Based Learning
+Lazy Learning
+Non-parametric learning
+
+--------------------------------------------------
+PARAMETRIC vs NON-PARAMETRIC
+--------------------------------------------------
+
+Parametric:
+Assume a function form y = h(x)
+Example: Linear regression, Logistic regression, Naive Bayes
+
+Non-parametric:
+No assumed function
+Prediction based on stored data
+Example: kNN
+
+--------------------------------------------------
+ALGORITHM (CLASSIFICATION)
+--------------------------------------------------
+
+Given new point x:
+
+1) Compute distance from x to every training example
+2) Select k closest neighbours
+3) Return majority class among them
+
+--------------------------------------------------
+ALGORITHM (REGRESSION)
+--------------------------------------------------
+
+Prediction = average output value of k nearest neighbours
+
+--------------------------------------------------
+DISTANCE METRICS
+--------------------------------------------------
+
+Minkowski distance:
+p = 2 → Euclidean distance
+p = 1 → Manhattan distance
+p = ∞ → Maximum coordinate difference
+
+Categorical features:
+Hamming distance = number of mismatching attributes
+
+--------------------------------------------------
+DECISION BOUNDARY
+--------------------------------------------------
+
+1-NN creates Voronoi cells
+Highly non-linear boundary
+Sensitive to noise
+
+Increasing k:
+Smoother boundary
+More bias, less variance
+
+--------------------------------------------------
+CHOOSING k
+--------------------------------------------------
+
+k = 1
+Overfits (very noisy boundary)
+
+k = number of training examples
+Predicts majority class for everything
+
+Choose k via validation
+
+--------------------------------------------------
+PRACTICAL ISSUES
+--------------------------------------------------
+
+Feature scaling REQUIRED
+Normalize to [0,1] or mean=0 variance=1
+
+Missing values → must impute
+Irrelevant features → degrade performance
+
+Ties:
+Use odd k or break using prior
+
+--------------------------------------------------
+COMPUTATIONAL COST
+--------------------------------------------------
+
+Training: cheap
+Prediction: expensive (distance to all points)
+
+Speedups:
+KD-Trees
+
+--------------------------------------------------
+ADVANTAGES
+--------------------------------------------------
+
+Simple
+No training time
+Works with complex boundaries
+Good when little prior knowledge
+
+--------------------------------------------------
+DISADVANTAGES
+--------------------------------------------------
+
+Slow at prediction
+Sensitive to noise
+Sensitive to irrelevant features
+Memory heavy
+
+--------------------------------------------------
+NEGATIVE MARKING MCQ TRAPS
+--------------------------------------------------
+
+1) kNN has NO training phase (lazy learner)
+2) kNN is NON-parametric (not linear classifier)
+3) kNN decision boundary is nonlinear
+4) Scaling features is critical (distance based)
+5) Increasing k reduces variance but increases bias
+6) k=1 overfits, k=N predicts majority class
+7) Regression uses mean, classification uses majority vote
+8) Euclidean distance cannot be used on categorical data
+9) Hamming distance for categorical attributes
+10) kNN stores ALL training data

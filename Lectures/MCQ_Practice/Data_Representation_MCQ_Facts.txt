@@ -1,0 +1,173 @@
+================================================================================
+         MUST-KNOW FACTS: DATA REPRESENTATION IN MACHINE LEARNING
+                    (For Negative Marking MCQ Exam)
+================================================================================
+
+CORE DEFINITION
+---------------
+Machine Learning: Study of algorithms that IMPROVE THEIR PERFORMANCE
+                  at some TASK with EXPERIENCE
+
+
+================================================================================
+                        DATA REPRESENTATION FUNDAMENTALS
+================================================================================
+
+- Data is represented as ATTRIBUTE-VALUE PAIRS (unordered bag of features)
+- Every dataset must be converted to attribute-value shape regardless of source
+- Example format: x={height="170", hair="brown", job="student"}
+
+
+================================================================================
+                          THREE TYPES OF ATTRIBUTES
+================================================================================
+
+1. CATEGORICAL ATTRIBUTES
+-------------------------
+   - Instance falls into ONE of a set of MUTUALLY EXCLUSIVE categories
+   - NO NATURAL ORDERING to categories
+   - Only EQUALITY TESTING (=, !=) is meaningful
+   - Encoded using ONE-HOT ENCODING (creates binary variable for each category)
+   - SYNONYMY is a major challenge (e.g., rock==metal?)
+   - Exception: DECISION TREES can work with categorical data directly
+
+2. ORDINAL ATTRIBUTES
+---------------------
+   - Categories have a NATURAL ORDERING
+   - Examples: Education level {none, school, university, postgraduate}
+               Likert scale {disagree, neutral, agree, strongly agree}
+   - Encoded as NUMBERS TO PRESERVE ORDERING
+   - MEANINGFUL TO COMPARE (<, =, >)
+   - Should NOT add, multiply, or measure distance
+   - Integer encoding works well for ordinal attributes
+
+3. NUMERIC ATTRIBUTES
+---------------------
+   - INTEGERS or REAL NUMBERS
+   - MEANINGFUL to add, multiply, compute mean/variance
+   - Integers not always same as real numbers
+
+
+================================================================================
+                    NORMALIZATION FORMULAS (MEMORIZE!)
+================================================================================
+
++---------------------------+--------------------------------+------------------+
+| Method                    | Formula                        | Result           |
++---------------------------+--------------------------------+------------------+
+| Z-score (Standardization) | x' = (x - mean) / std_dev      | Zero mean,       |
+|                           |                                | unit variance    |
++---------------------------+--------------------------------+------------------+
+| Min-Max Scaling           | x' = (x - min) / (max - min)   | Range [0, 1]     |
++---------------------------+--------------------------------+------------------+
+
+IMPORTANT: Outliers must be handled BEFORE normalization!
+
+
+================================================================================
+                            ONE-HOT ENCODING
+================================================================================
+
+- Many ML algorithms CANNOT work with categorical data directly
+- EXCEPTION: Decision Trees CAN handle categorical data
+- Integer encoding for categorical variables can NEGATIVELY IMPACT PERFORMANCE
+  (because it implies a false ordering)
+- One-hot creates NEW BINARY VARIABLE for each unique value
+
+Example:
+   Original: Genre = {Rock, Jazz, Pop}
+
+   | Rock | Jazz | Pop |
+   |------|------|-----|
+   |  0   |  0   |  1  |  <- Pop
+   |  0   |  1   |  0  |  <- Jazz
+   |  1   |  0   |  0  |  <- Rock
+
+
+================================================================================
+                    ANALOG TO DIGITAL CONVERSION (ADC)
+================================================================================
+
+TWO KEY PROCESSES:
+
+1. SAMPLING
+   - Regularly sample sensor output at some sampling rate
+   - Rate must be HIGH ENOUGH to capture signal characteristics faithfully
+
+2. QUANTIZATION
+   - Convert continuous values to discrete levels
+   - 8-bit  = 256 levels
+   - 16-bit = 65,536 levels
+   - Involves some LOSS OF INFORMATION (but acceptable if done properly)
+
+
+================================================================================
+                         SENSORS & TRANSDUCERS
+================================================================================
+
+- SENSOR: Measures physical quantity (light, heat, sound, chemical levels)
+          Must produce electrical signal that changes with physical quantity
+
+- TRANSDUCER: Converts energy from one form to another (usually to electrical)
+
+- CCD (Charge-Coupled Device): Image sensor that converts light to electrons
+                               Used in most digital cameras
+
+
+================================================================================
+                        KEY EXAMPLES TO REMEMBER
+================================================================================
+
+- PPG (Photoplethysmography): Optical sensing method in fitness trackers
+                              for heart rate measurement
+
+- ECG: Conventional ELECTRICAL means of capturing heart activity
+
+- Images: 2D array of pixel values from CCD sensor
+
+- Video: CCD sensor array data captured over time
+
+
+================================================================================
+                          COMMON MCQ TRAPS
+================================================================================
+
+1. Ordinal vs Categorical confusion:
+   - Does {single, married, divorced} have natural ordering?
+   - ANSWER: Debatable/context-dependent (tricky question!)
+
+2. Encoding confusion:
+   - One-hot encoding -> CATEGORICAL attributes
+   - Integer encoding -> ORDINAL attributes
+
+3. Operations on Ordinal:
+   - You CAN compare ordinal values (<, =, >)
+   - You CANNOT do arithmetic (add, multiply, distance)
+
+4. Normalization sensitivity:
+   - Handle OUTLIERS FIRST, then normalize
+
+5. Decision Trees:
+   - CAN work with categorical data directly (unlike most other algorithms)
+
+
+================================================================================
+                            QUICK RECALL LIST
+================================================================================
+
+[ ] ML = algorithms that improve performance at task with experience
+[ ] Three attribute types: Categorical, Ordinal, Numeric
+[ ] Categorical: no order, equality only, one-hot encoding
+[ ] Ordinal: ordered, comparison ok, NO arithmetic
+[ ] Numeric: full arithmetic operations allowed
+[ ] Z-score: (x - mean) / std_dev
+[ ] Min-Max: (x - min) / (max - min)
+[ ] Handle outliers BEFORE normalization
+[ ] 8-bit = 256 levels, 16-bit = 65,536 levels
+[ ] Decision Trees = exception that handles categorical directly
+[ ] PPG = optical heart rate, ECG = electrical heart activity
+[ ] CCD = image sensor (light to electrons)
+
+================================================================================
+                              GOOD LUCK!
+================================================================================

@@ -1,0 +1,296 @@
+================================================================================
+              MUST-KNOW FACTS: FEATURE ENGINEERING
+                 (For Negative Marking MCQ Exam)
+================================================================================
+
+================================================================================
+              FEATURE EXTRACTION vs FEATURE SELECTION
+================================================================================
+
++---------------------+------------------------------------------+------------------------------------------+
+| Aspect              | FEATURE EXTRACTION                       | FEATURE SELECTION                        |
++---------------------+------------------------------------------+------------------------------------------+
+| What it does        | PROJECTS high-dim features to NEW        | SELECTS a SUBSET of original features    |
+|                     | low-dim feature space                    |                                          |
++---------------------+------------------------------------------+------------------------------------------+
+| Creates new         | YES - creates NEW features               | NO - keeps ORIGINAL features             |
+| features?           |                                          |                                          |
++---------------------+------------------------------------------+------------------------------------------+
+| Physical meaning    | LOST - cannot retain physical meanings   | MAINTAINED - better readability &        |
+|                     |                                          | interpretability                         |
++---------------------+------------------------------------------+------------------------------------------+
+| Example             | PCA (Principal Component Analysis)       | Wrapper, Filter, Embedded methods        |
++---------------------+------------------------------------------+------------------------------------------+
+
+BOTH can:
+- Improve learning performance
+- Increase computational efficiency
+- Decrease memory storage
+- Build better generalization models
+
+
+================================================================================
+                         DATA PREPARATION
+================================================================================
+
+IMPORTANT: Data preparation comes BEFORE feature extraction/selection!
+
+Two main issues to handle:
+1. OUTLIER DATA
+2. MISSING DATA
+
+
+--------------------------------------------------------------------------------
+                           OUTLIERS
+--------------------------------------------------------------------------------
+
+Definition: Rare instances of a class which are FAR from rest of the data
+           (extreme attribute values)
+
+Detection method: CONFIDENCE INTERVALS
+
+Handling options:
+- Remove and treat as missing data (if due to error: sensor malfunction,
+  data entry issue)
+- Keep as-is (if it's a GENUINE data value)
+
+
+--------------------------------------------------------------------------------
+                         MISSING DATA TYPES
+--------------------------------------------------------------------------------
+
++---------------------------+------------------------------------------------+
+| Type                      | Description                                    |
++---------------------------+------------------------------------------------+
+| Missing Completely at     | NO PATTERN to missing data                     |
+| Random (MCAR)             | Data missing randomly across entire dataset    |
+|                           | Can use t-test to identify                     |
++---------------------------+------------------------------------------------+
+| Missing at Random (MAR)   | Increased likelihood of missing data within    |
+|                           | a SUBSAMPLE (e.g., specific doctor more prone) |
+|                           | Random WITHIN that subsample                   |
++---------------------------+------------------------------------------------+
+| Not Missing at Random     | There IS a PATTERN to the missing data         |
+| (NMAR)                    | (e.g., doctor NEVER records blood pressure)    |
++---------------------------+------------------------------------------------+
+
+
+================================================================================
+                    CURSE OF DIMENSIONALITY
+================================================================================
+
+WHY do feature selection/extraction?
+-> To AVOID the CURSE OF DIMENSIONALITY
+
+What is it?
+- As dimensions INCREASE, volume of space grows RAPIDLY
+- Results in very FEW instances per unit volume
+- Very SPARSE sampling of possible instances
+- Makes MODELLING DIFFICULT
+
+Solution: Reduce dimensionality through feature selection/extraction
+
+
+================================================================================
+                      FEATURE SELECTION METHODS
+================================================================================
+
+Three main approaches (know the names):
+1. WRAPPER methods
+2. FILTER methods
+3. EMBEDDED methods
+
+Naive approach: Try all permutations of features
+- RARELY PRACTICAL due to computational cost
+
+
+================================================================================
+                      FEATURE EXTRACTION
+================================================================================
+
+Purpose:
+- Generate NEW features
+- REDUCE dimension of data space
+- ELIMINATE REDUNDANCY among original features
+- Reduce OVERFITTING
+- Improve ML performance
+- Improve human interpretation
+
+Special case: Sometimes you "BLOW UP" feature space (increase dimension)
+              to facilitate better feature selection later
+
+
+================================================================================
+                   DIMENSIONALITY REDUCTION: PCA
+================================================================================
+
+Principal Component Analysis (PCA):
+- Projects features as COMBINATIONS to produce new features
+- Total dimension is LESS than original
+- Well-known feature extraction technique
+
+
+================================================================================
+                          CLUSTERING
+================================================================================
+
+Definition: Discover commonality among raw features to reduce dimension
+            and/or improve ML process
+
+Key points:
+- Finds SUB-POPULATIONS (clusters) in data
+- This is an UNSUPERVISED LEARNING task
+- Can reveal OUTLIERS not apparent in simple visualizations
+
+
+TYPES OF CLUSTERING:
+
+By characteristics:
++------------------+----------------------------------------+
+| Monothetic       | Based on SINGLE characteristic         |
++------------------+----------------------------------------+
+| Polythetic       | Based on MULTIPLE characteristics      |
++------------------+----------------------------------------+
+
+By boundaries:
++------------------+----------------------------------------+
+| Hard boundaries  | Clear-cut cluster membership           |
++------------------+----------------------------------------+
+| Soft boundaries  | Probabilistic/fuzzy membership         |
++------------------+----------------------------------------+
+
+
+================================================================================
+                      K-MEANS CLUSTERING ALGORITHM
+================================================================================
+
+LIMITATION: Must specify k (number of clusters) IN ADVANCE
+
+ALGORITHM STEPS:
+
+Step 1: INPUT
+        - Parameter k (number of clusters)
+        - Data instances d1, d2, ..., dM
+
+Step 2: INITIALIZE
+        - Randomly place k cluster centroids (c1, c2, ..., ck)
+
+Step 3: ASSIGN POINTS TO CLUSTERS
+        - For each data instance, find CLOSEST centroid
+        - Distance measured using EUCLIDEAN DISTANCE
+        - Tag instance with cluster identifier
+
+Step 4: UPDATE CENTROIDS
+        - For each cluster, calculate NEW centroid location
+        - Take MEAN of all data instances in that cluster
+        - Mean of EACH ATTRIBUTE across instances
+
+Step 5: REPEAT
+        - Go back to Step 3
+        - Continue until clusters CONVERGE
+
+
+--------------------------------------------------------------------------------
+                    K-MEANS CONVERGENCE ISSUES
+--------------------------------------------------------------------------------
+
+PROBLEM: Different starting points -> Different final states (LOCAL MINIMA)
+
+SOLUTION:
+- Run SEVERAL TIMES with different initial starting conditions
+- Pick clustering with MINIMUM OVERALL DISTANCES
+
+
+--------------------------------------------------------------------------------
+                    CHOOSING NUMBER OF CLUSTERS (k)
+--------------------------------------------------------------------------------
+
+- Can guess from number of classes you want to distinguish
+- Example: Apples vs Oranges vs Bananas -> try k=3
+
+
+================================================================================
+                      IMPORTANT CONCEPT: UNSUPERVISED
+================================================================================
+
+K-means is UNSUPERVISED:
+- Algorithm has NO IDEA what the classes represent
+- Just clusters based on STRUCTURE in the data
+- Cluster meaning depends on FEATURES CHOSEN
+
+Example: Cat/Dog images
+- With ear shape & eye-nose geometry features -> clusters may match cat vs dog
+- With different features -> clusters might capture puppy/kitten vs adult
+
+
+================================================================================
+                    BAG OF VISUAL WORDS CONCEPT
+================================================================================
+
+For image processing:
+
+1. Single pixels are NOT very informative
+2. Break image into PATCHES (grid)
+3. Calculate features per patch (color histogram, edges, texture, etc.)
+4. Each patch becomes a feature vector
+5. CLUSTER all patches using k-means
+6. Replace image with "bag of cluster labels"
+
+Result: {Cluster1: count, Cluster2: count, ...}
+      - Very COMPACT representation
+      - Avoids curse of dimensionality
+
+
+================================================================================
+                         COMMON MCQ TRAPS
+================================================================================
+
+1. Feature Extraction vs Selection confusion:
+   - Extraction = NEW features, LOSES physical meaning
+   - Selection = KEEPS original features, MAINTAINS interpretability
+
+2. Missing data types:
+   - MCAR = completely random, NO pattern
+   - MAR = random WITHIN a subsample
+   - NMAR = there IS a pattern
+
+3. K-means:
+   - Must specify k IN ADVANCE (limitation!)
+   - Uses EUCLIDEAN distance
+   - UNSUPERVISED - doesn't know class labels
+   - Can get stuck in LOCAL MINIMA
+
+4. Curse of dimensionality:
+   - High dimensions = SPARSE data = difficult modelling
+   - Solution = reduce dimensions
+
+5. Outliers:
+   - Only remove if due to ERROR
+   - Keep if GENUINE data value
+
+6. Clustering is UNSUPERVISED:
+   - No labels used during clustering
+   - Cluster meaning depends on features chosen
+
+
+================================================================================
+                          QUICK RECALL LIST
+================================================================================
+
+[ ] Feature Extraction = new features, loses physical meaning
+[ ] Feature Selection = subset of original, maintains interpretability
+[ ] Both improve performance, efficiency, memory, generalization
+[ ] Data prep comes FIRST (outliers, missing data)
+[ ] MCAR = no pattern, MAR = random in subsample, NMAR = has pattern
+[ ] Curse of dimensionality = high dim -> sparse -> hard to model
+[ ] PCA = dimensionality reduction via feature combinations
+[ ] Clustering = unsupervised, finds sub-populations
+[ ] Monothetic = single characteristic, Polythetic = multiple
+[ ] K-means requires k in advance (limitation)
+[ ] K-means uses Euclidean distance
+[ ] K-means can get stuck in local minima -> run multiple times
+[ ] K-means is UNSUPERVISED
+
+================================================================================
+                              GOOD LUCK!
+================================================================================

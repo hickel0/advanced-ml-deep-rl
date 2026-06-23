@@ -1,0 +1,69 @@
+DEEP LEARNING SUMMARY NOTES
+
+======================== 1. CONVOLUTIONAL NEURAL NETWORKS (CNNs)
+======================== Motivation: CNNs address high-dimensional image
+data and reduce parameter count using local connectivity and weight
+sharing.
+
+Key Concepts: - Convolution: Sliding filter detecting patterns -
+Cross-correlation used instead of true convolution - Feature hierarchy:
+edges → shapes → objects
+
+Important Components: - Filters/Kernels: Learned via backpropagation -
+Padding: - Valid: shrinks output - Same: preserves size (p = (f-1)/2) -
+Stride: controls step size, reduces output size
+
+Formula: Output size = floor((n + 2p - f)/s + 1)
+
+CNN Layer: z = Wx + b a = ReLU(z)
+
+Key Insight: CNNs automatically learn spatial features efficiently.
+
+======================== 2. REINFORCEMENT LEARNING (RL)
+======================== Definition: Agent learns via interaction to
+maximize cumulative reward.
+
+Core Components: - Agent - Environment - State (s) - Action (a) - Reward
+(r) - Policy (π) - Value Function (V/Q)
+
+Key Ideas: - Policy: mapping from state to action - Reward vs Value: -
+Reward = immediate - Value = long-term
+
+Exploration vs Exploitation: - Exploration: try new actions -
+Exploitation: use known best
+
+Types: - Model-free: no knowledge of environment - Model-based: uses
+environment model
+
+Pipeline: 1. Define environment 2. Design reward 3. Choose policy 4.
+Train 5. Deploy
+
+Key Insight: RL is about sequential decision-making under uncertainty.
+
+======================== 3. SEQUENCE MODELS (RNNs)
+======================== Motivation: Handle variable-length sequential
+data (text, speech).
+
+RNN Core: Maintains hidden state across time.
+
+Equations: a = g(Waa a + Wax x + ba) y = g(Wya a + by)
+
+Key Properties: - Parameter sharing across time - Captures temporal
+dependencies
+
+Training: - Loss summed over time steps - Backpropagation Through Time
+(BPTT)
+
+Architectures: - One-to-one - One-to-many - Many-to-one - Many-to-many
+
+Language Modelling: Predict next word: P(next word | previous words)
+
+Limitations: - Vanishing gradients - Poor long-term memory
+
+Leads to: LSTM, GRU, Transformers
+
+======================== BIG PICTURE ======================== CNNs →
+spatial data (images) RNNs → sequential data (text/time) RL → decision
+making
+
+Together: Perception + Memory + Decision = Modern AI Systems

@@ -1,0 +1,116 @@
+==================================================
+MODEL EVALUATION & METRICS
+==================================================
+
+CONFUSION MATRIX
+TP = predicted positive & actually positive
+TN = predicted negative & actually negative
+FP = predicted positive but actually negative
+FN = predicted negative but actually positive
+
+--------------------------------------------------
+BASIC METRICS
+--------------------------------------------------
+
+Accuracy = (TP + TN) / Total
+Error = (FP + FN) / Total
+
+Problem:
+Accuracy FAILS for imbalanced datasets
+
+Example:
+If disease occurs 1% → always predicting "No disease" gives 99% accuracy
+
+--------------------------------------------------
+IMPORTANT CLASSIFICATION METRICS
+--------------------------------------------------
+
+Recall / Sensitivity / TPR
+TP / (TP + FN)
+"How many actual positives did we catch?"
+
+Precision / PPV
+TP / (TP + FP)
+"How reliable are positive predictions?"
+
+Specificity / TNR
+TN / (TN + FP)
+"How well we reject negatives"
+
+False Positive Rate
+FP / (FP + TN)
+
+False Negative Rate
+FN / (TP + FN)
+
+F1 Score
+2 * Precision * Recall / (Precision + Recall)
+
+--------------------------------------------------
+CRITICAL CONCEPTS
+--------------------------------------------------
+
+You can get:
+100% recall → predict everything positive
+0% false positive rate → predict everything negative
+
+Therefore NEVER report only one metric.
+
+--------------------------------------------------
+ROC CURVE
+--------------------------------------------------
+
+Plots:
+TPR vs FPR across thresholds
+
+AUC:
+Threshold-independent performance measure
+
+Two models with different TP/FP may be SAME model at different thresholds
+
+--------------------------------------------------
+REGRESSION METRICS
+--------------------------------------------------
+
+MSE
+Sensitive to outliers
+
+MAE
+Less sensitive to outliers
+
+MAD
+Robust to outliers
+
+Correlation coefficient
+Measures ranking relationship, not magnitude error
+
+--------------------------------------------------
+GENERALIZATION
+--------------------------------------------------
+
+Training error ≤ Test error typically
+
+Overfitting:
+Low training error, high test error
+
+Underfitting:
+High training and test error
+
+Bias-Variance:
+High bias → underfit
+High variance → overfit
+
+--------------------------------------------------
+NEGATIVE MARKING MCQ TRAPS
+--------------------------------------------------
+
+1) Accuracy is NOT reliable for imbalanced data
+2) Sensitivity = Recall = TPR
+3) Specificity ≠ Precision
+4) PPV depends on prevalence (students forget this)
+5) ROC independent of threshold
+6) High recall does NOT imply good classifier
+7) MSE more sensitive to outliers than MAE
+8) Overfitting = low training error but poor generalization
+9) Test error estimates generalization error (not training error)
+10) Precision uses FP, Recall uses FN

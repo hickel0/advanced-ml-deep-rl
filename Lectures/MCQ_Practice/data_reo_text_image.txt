@@ -1,0 +1,101 @@
+==================================================
+DATA REPRESENTATION — TEXT, IMAGES & SIGNALS
+==================================================
+
+CORE IDEA
+Machine learning depends heavily on how data is represented.
+
+Good features → simple model works
+Bad features → complex model fails
+
+--------------------------------------------------
+IMAGE REPRESENTATION
+--------------------------------------------------
+
+Raw image → pixels
+
+Example:
+28×28 grayscale image → 784 features
+
+Pixels work well for digits (MNIST)
+But NOT for objects (cars)
+
+Reason:
+Object identity depends on spatial relationships
+
+--------------------------------------------------
+FEATURE ENGINEERING FOR IMAGES
+--------------------------------------------------
+
+Instead of pixels use higher level features:
+
+Shape
+Edges
+Texture
+Relative structure
+Bounding boxes
+
+Goal:
+Similar objects → similar representation
+
+--------------------------------------------------
+STRUCTURED FEATURES
+--------------------------------------------------
+
+Flat features lose spatial relationships
+Better: structured representation (tree / hierarchy)
+
+Example:
+Car = large box containing smaller boxes
+
+--------------------------------------------------
+TEXT REPRESENTATION
+--------------------------------------------------
+
+Bag of Words:
+Document = word counts vector
+
+Ignore word order
+Keep frequency
+
+--------------------------------------------------
+VECTOR SPACE MODEL
+--------------------------------------------------
+
+Each word = dimension
+Document = vector
+
+Similarity = dot product / cosine similarity
+
+--------------------------------------------------
+TERM WEIGHTING
+--------------------------------------------------
+
+Binary presence
+Term frequency (TF)
+Inverse document frequency (IDF)
+
+TF-IDF:
+Important words → high weight
+Common words (“the”, “of”) → low weight
+
+--------------------------------------------------
+KEY INSIGHT
+--------------------------------------------------
+
+Rare words carry more meaning than common words
+
+--------------------------------------------------
+NEGATIVE MARKING MCQ TRAPS
+--------------------------------------------------
+
+1) Bag-of-words ignores word order
+2) TF-IDF increases weight of rare words
+3) Stopwords carry little information
+4) Pixels good for digits but poor for objects
+5) Feature engineering changes separability
+6) Similar objects must map to similar vectors
+7) Vector space model treats documents as vectors
+8) Dot product measures similarity
+9) More features ≠ better model
+10) Representation often more important than algorithm

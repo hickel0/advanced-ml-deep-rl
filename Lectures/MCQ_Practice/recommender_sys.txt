@@ -1,0 +1,82 @@
+==================================================
+RECOMMENDER SYSTEMS
+==================================================
+
+Goal:
+Predict user preferences and recommend items
+
+--------------------------------------------------
+MAIN TYPES
+--------------------------------------------------
+
+1) Collaborative Filtering (CF)
+Uses behaviour of other users
+NO content needed
+
+Examples:
+"People who bought this also bought..."
+
+Uses:
+Ratings, purchases, browsing history
+
+2) Content-Based Filtering
+Uses item metadata
+Recommends similar items to what user liked
+
+--------------------------------------------------
+COLLABORATIVE FILTERING TYPES
+--------------------------------------------------
+
+User-Based CF
+Find similar users → recommend items they liked
+
+Item-Based CF
+Find similar items → recommend to user
+
+--------------------------------------------------
+DATA STRUCTURE
+--------------------------------------------------
+
+User-Item Matrix (Utility Matrix)
+Rows = users
+Columns = items
+Matrix is sparse
+
+--------------------------------------------------
+SIMILARITY MEASURES
+--------------------------------------------------
+
+Binary data:
+Jaccard similarity
+
+Ratings data:
+Cosine similarity
+Pearson correlation
+
+--------------------------------------------------
+LONG TAIL CONCEPT
+--------------------------------------------------
+
+Online stores benefit from recommending niche items
+Most value comes from rare items, not popular ones
+
+--------------------------------------------------
+CHALLENGES
+--------------------------------------------------
+
+Cold start problem
+Scalability
+Data sparsity
+Changing user preferences
+
+--------------------------------------------------
+NEGATIVE MARKING MCQ TRAPS
+--------------------------------------------------
+
+1) Collaborative filtering does NOT require item features
+2) Content-based does NOT use other users
+3) User-based ≠ Item-based similarity
+4) Sparse matrix is expected (not a data problem)
+5) Jaccard for binary data, cosine for ratings
+6) Cold start = new user/item lack of data
+7) CF is domain-agnostic (representation-less)

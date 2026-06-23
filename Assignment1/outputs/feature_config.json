@@ -1,0 +1,46 @@
+{
+  "leaky_features": [
+    "leaky_proxy",
+    "post_event_signal",
+    "future_agg_hint"
+  ],
+  "id_features": [
+    "timestamp",
+    "user_id",
+    "group_id"
+  ],
+  "categorical_features": [
+    "city",
+    "device"
+  ],
+  "numeric_features": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "hv_noise",
+    "amount",
+    "num_prev_events",
+    "sensor_quality",
+    "weekend",
+    "hour"
+  ],
+  "sensor_features": [
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+  ],
+  "operational_features": [
+    "hv_noise",
+    "amount",
+    "num_prev_events",
+    "sensor_quality"
+  ],
+  "temporal_features": [
+    "weekend",
+    "hour"
+  ]
+}

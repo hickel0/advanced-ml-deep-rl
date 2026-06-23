@@ -1,0 +1,96 @@
+==================================================
+MACHINE LEARNING FOUNDATIONS
+==================================================
+
+FORMAL DEFINITION (MITCHELL)
+--------------------------------------------------
+A program learns from Experience E
+with respect to Task T
+and Performance measure P
+if performance improves with E
+
+T = what to do
+P = how measured
+E = data
+
+--------------------------------------------------
+COMPONENTS OF ML
+--------------------------------------------------
+
+Data
+Model
+Cost function
+Optimization algorithm
+
+--------------------------------------------------
+TYPES OF TASKS
+--------------------------------------------------
+
+1) Regression
+Predict continuous value
+y ∈ ℝ
+
+Examples:
+House price
+Stock price
+Salary prediction
+
+2) Classification
+Predict discrete label
+y ∈ {1…k}
+
+Examples:
+Spam detection
+Sentiment analysis
+Medical diagnosis
+
+3) Retrieval / Similarity
+Find similar items
+Nearest neighbour search
+
+4) Clustering
+Discover structure in data
+No labels
+
+--------------------------------------------------
+DATA REPRESENTATION
+--------------------------------------------------
+
+Example = feature vector x ∈ ℝⁿ
+Each xi is a feature
+
+Features captured via sensors:
+pixels, words, signals, measurements
+
+--------------------------------------------------
+KEY PRINCIPLE
+--------------------------------------------------
+
+ML solves problems difficult to hard-code rules for
+
+We do NOT program behaviour
+We program learning
+
+--------------------------------------------------
+FEATURE ENGINEERING
+--------------------------------------------------
+
+Feature extraction
+Feature selection
+Handling missing data
+Outlier detection
+
+--------------------------------------------------
+NEGATIVE MARKING MCQ TRAPS
+--------------------------------------------------
+
+1) Learning ≠ memorization → improvement with experience
+2) Task is not learning itself — learning improves performance
+3) Regression predicts continuous values
+4) Classification predicts categories
+5) Clustering has NO labels
+6) Retrieval ≠ classification
+7) Features are inputs, labels are outputs
+8) ML is subset of AI
+9) Performance measure is essential to define learning
+10) Data representation affects algorithm success
